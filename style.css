@@ -1,0 +1,718 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.tam-ekran {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    gap: 24px;
+}
+
+/* Bir sayfalık konu notları üstten düzgün başlasın */
+#kimya-konu-ekrani {
+    justify-content: flex-start;
+    padding: 36px 20px 48px;
+}
+
+.gizli {
+    display: none !important;
+}
+
+/* Büyük MERHABA butonu */
+#merhaba-btn {
+    font-size: 3.5rem;
+    font-weight: bold;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    padding: 28px 64px;
+    color: #ffffff;
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#merhaba-btn:hover {
+    background-color: #2563eb;
+    transform: scale(1.06);
+}
+
+#merhaba-btn:active {
+    transform: scale(0.98);
+}
+
+/* Sağ üst profil simgesi */
+.profil-simgesi {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 2px solid #334155;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.profil-simgesi svg {
+    width: 24px;
+    height: 24px;
+}
+
+.profil-simgesi .avatar-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.profil-simgesi:hover {
+    border-color: #38bdf8;
+    transform: scale(1.05);
+}
+
+/* Ana Sayfa */
+.ust-kisim {
+    text-align: center;
+}
+
+.ust-kisim h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.ust-kisim p {
+    color: #94a3b8;
+}
+
+.ders-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.ders-kart {
+    width: 180px;
+    padding: 28px 16px;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    background-color: #1e293b;
+    color: #f8fafc;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ders-kart span {
+    font-size: 2.5rem;
+}
+
+.ders-kart:hover {
+    transform: translateY(-6px);
+}
+
+.ders-kart.kimya:hover { border-color: #ec4899; }
+.ders-kart.fizik:hover { border-color: #38bdf8; }
+.ders-kart.biyoloji:hover { border-color: #4ade80; }
+
+.not-kutusu {
+    width: 100%;
+    max-width: 720px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    line-height: 1.6;
+}
+
+.not-kutusu h2 {
+    margin-bottom: 10px;
+}
+
+/* Profil Ekranı */
+.profil-kutusu {
+    width: 100%;
+    max-width: 600px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.isim-bolumu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.isim-bolumu label {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.isim-satiri {
+    display: flex;
+    gap: 10px;
+}
+
+.isim-satiri input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+    outline: none;
+}
+
+.isim-satiri input:focus {
+    border-color: #38bdf8;
+}
+
+#isim-kaydet-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#isim-kaydet-btn:hover {
+    background-color: #2563eb;
+}
+
+.kayit-mesaji {
+    font-size: 0.85rem;
+    color: #4ade80;
+    min-height: 18px;
+}
+
+/* Profil fotoğrafı seçme bölümü */
+.avatar-bolumu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.avatar-bolumu label {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.avatar-secenekleri {
+    display: flex;
+    gap: 14px;
+}
+
+.avatar-secenek {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.avatar-secenek:hover {
+    border-color: #64748b;
+    transform: translateY(-2px);
+}
+
+.avatar-secenek.secili {
+    border-color: #38bdf8;
+    color: #f8fafc;
+}
+
+.avatar-secenek .avatar-svg {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Tablo */
+.istatistik-tablosu {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.istatistik-tablosu th,
+.istatistik-tablosu td {
+    padding: 14px 12px;
+    border: 1px solid #334155;
+}
+
+.istatistik-tablosu th {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.istatistik-tablosu td:first-child {
+    text-align: left;
+    font-weight: bold;
+    color: #cbd5e1;
+    background-color: #0f172a;
+}
+
+.ortalama-satiri td {
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.ortalama-satiri td:first-child {
+    color: #f8fafc;
+}
+
+/* Kimya Konu Seçim Ekranı */
+.konu-listesi {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.konu-secenek {
+    width: 100%;
+    padding: 18px 22px;
+    background-color: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    color: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.konu-secenek:hover {
+    border-color: #ec4899;
+    transform: translateX(4px);
+}
+
+.konu-sol {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.konu-kod {
+    font-size: 0.85rem;
+    color: #f472b6;
+    font-weight: bold;
+}
+
+.konu-baslik {
+    font-size: 1.1rem;
+    color: #f8fafc;
+}
+
+.konu-soru {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #fbcfe8;
+    background-color: rgba(236, 72, 153, 0.2);
+    border: 1px solid rgba(236, 72, 153, 0.45);
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Seçilen Kimya Konusunun Bir Sayfalık Not Alanı */
+.konu-detay-kutusu {
+    width: 100%;
+    max-width: 840px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.65;
+}
+
+.konu-detay-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#kimya-konu-baslik {
+    font-size: 1.7rem;
+    color: #f8fafc;
+}
+
+.konu-kazanim {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 14px;
+}
+
+.konu-detay-icerik {
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Çalışma Notu İç Bileşenleri --- */
+.not-bolum {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.not-bolum h3 {
+    font-size: 1.15rem;
+    color: #f9a8d4;
+    border-left: 4px solid #ec4899;
+    padding-left: 10px;
+}
+
+.not-madde-listesi {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Normal matematik dili gösterimi */
+.mat {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.06em;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.mat sub,
+.mat sup {
+    font-size: 0.72em;
+    line-height: 0;
+}
+
+.kesir {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.85em;
+    line-height: 1.1;
+}
+
+.kesir .pay {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 4px 1px;
+}
+
+.kesir .payda {
+    padding: 1px 4px 0;
+}
+
+/* Formül kutusu */
+.formul-kutusu {
+    background-color: #0f172a;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formul-ana {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.32rem;
+    color: #7dd3fc;
+    font-weight: bold;
+    overflow-x: auto;
+    padding: 4px 0;
+}
+
+.formul-alt {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.08rem;
+    color: #e2e8f0;
+    overflow-x: auto;
+}
+
+.formul-aciklama {
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+/* İki sütunlu karşılaştırma kartları */
+.iki-sutun {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.bilgi-karti {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bilgi-karti.yesil { border-color: #16a34a; }
+.bilgi-karti.kirmizi { border-color: #dc2626; }
+.bilgi-karti.mavi { border-color: #0284c7; }
+.bilgi-karti.pembe { border-color: #db2777; }
+
+.kart-baslik {
+    font-weight: bold;
+    font-size: 0.98rem;
+}
+
+.bilgi-karti.yesil .kart-baslik { color: #4ade80; }
+.bilgi-karti.kirmizi .kart-baslik { color: #f87171; }
+.bilgi-karti.mavi .kart-baslik { color: #38bdf8; }
+.bilgi-karti.pembe .kart-baslik { color: #f472b6; }
+
+/* Sayısal örnek (çözümlü anlatım) kutusu */
+.ornek-kutusu {
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ornek-tepkime {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.15rem;
+    color: #f8fafc;
+    text-align: center;
+    padding: 8px;
+    background-color: #1e293b;
+    border-radius: 8px;
+}
+
+.veri-satiri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+}
+
+.cozum-adim {
+    font-size: 0.98rem;
+    padding: 4px 0;
+}
+
+.cozum-sonuc {
+    margin-top: 4px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #e0f2fe;
+}
+
+/* Dikkat kutusu */
+.dikkat-kutusu {
+    background-color: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.dikkat-kutusu strong.uyari-baslik {
+    display: block;
+    color: #fbbf24;
+    margin-bottom: 6px;
+}
+
+/* Not içi tablo */
+.tablo-sarici {
+    overflow-x: auto;
+}
+
+.not-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.not-tablo th,
+.not-tablo td {
+    padding: 10px 12px;
+    border: 1px solid #334155;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.not-tablo th {
+    background-color: #0f172a;
+    color: #f9a8d4;
+}
+
+.not-tablo td {
+    background-color: rgba(15, 23, 42, 0.6);
+}
+
+.durum-ok {
+    color: #4ade80;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.durum-yok {
+    color: #f87171;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Mobil uyum */
+@media (max-width: 640px) {
+    .konu-detay-kutusu {
+        padding: 20px;
+    }
+
+    .iki-sutun {
+        grid-template-columns: 1fr;
+    }
+
+    .formul-ana {
+        font-size: 1.12rem;
+    }
+}
+
+/* Geri butonu */
+.geri-btn {
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.geri-btn:hover {
+    color: #ffffff;
+    border-color: #64748b;
+}
+/* Tüm geri dön butonlarını her ekranda sol üst köşeye sabitler */
+[onclick*="giriseDon"]:not(.gizli),
+[onclick*="anaSayfayaDon"]:not(.gizli),
+[onclick*="kimyaKonularinaDon"]:not(.gizli) {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    bottom: auto !important;
+    right: auto !important;
+    margin: 0 !important;
+    z-index: 1000 !important;
+    width: auto !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px !important;
+    border-radius: 12px !important;
+    background: rgba(15, 23, 42, 0.85) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+[onclick*="giriseDon"]:not(.gizli):hover,
+[onclick*="anaSayfayaDon"]:not(.gizli):hover,
+[onclick*="kimyaKonularinaDon"]:not(.gizli):hover {
+    background: rgba(30, 41, 59, 0.95) !important;
+    transform: translateX(-2px);
+}
+
+/* Sol üstteki butonun sayfa başlığıyla üst üste binmesini önler */
+#ders-ekrani,
+#profil-ekrani,
+#kimya-ekrani,
+#kimya-konu-ekrani {
+    padding-top: 76px !important;
+}
+
+/* Küçük (mobil) ekranlar için uyum ayarı */
+@media (max-width: 600px) {
+    [onclick*="giriseDon"]:not(.gizli),
+    [onclick*="anaSayfayaDon"]:not(.gizli),
+    [onclick*="kimyaKonularinaDon"]:not(.gizli) {
+        top: 14px !important;
+        left: 14px !important;
+        padding: 8px 12px !important;
+        font-size: 0.9rem !important;
+    }
+
+    #ders-ekrani,
+    #profil-ekrani,
+    #kimya-ekrani,
+    #kimya-konu-ekrani {
+        padding-top: 66px !important;
+    }
+}

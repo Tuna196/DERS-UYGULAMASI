@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sınav Çalışma Notlarım</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. EKRAN: Büyük MERHABA butonu -->
+    <div id="giris-ekrani" class="tam-ekran">
+        <button id="merhaba-btn" onclick="arayuzuAc()">MERHABA</button>
+    </div>
+
+    <!-- 2. EKRAN: Ana Sayfa (Ders seçimi) -->
+    <div id="ders-ekrani" class="tam-ekran gizli">
+
+        <!-- Sağ üst profil simgesi -->
+        <button class="profil-simgesi" onclick="profiliAc()" title="Profil" aria-label="Profil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+        </button>
+
+        <header class="ust-kisim">
+            <h1>Sınav Çalışma Notlarım</h1>
+            <p>Çalışmak istediğin dersi seç:</p>
+        </header>
+
+        <div class="ders-listesi">
+            <button class="ders-kart kimya" onclick="dersSec('kimya')">
+                <span>🧪</span>
+                <strong>Kimya</strong>
+            </button>
+
+            <button class="ders-kart fizik" onclick="dersSec('fizik')">
+                <span>⚡</span>
+                <strong>Fizik</strong>
+            </button>
+
+            <button class="ders-kart biyoloji" onclick="dersSec('biyoloji')">
+                <span>🧬</span>
+                <strong>Biyoloji</strong>
+            </button>
+        </div>
+
+        <div id="not-alani" class="not-kutusu gizli">
+            <h2 id="not-baslik"></h2>
+            <p id="not-icerik"></p>
+        </div>
+
+        <button class="geri-btn" onclick="giriseDon()">← Başa Dön</button>
+    </div>
+
+    <!-- 3. EKRAN: Profil Bölümü -->
+    <div id="profil-ekrani" class="tam-ekran gizli">
+        <div class="profil-kutusu">
+
+            <!-- İsim Bölümü -->
+            <div class="isim-bolumu">
+                <label for="kullanici-isim">İsim</label>
+                <div class="isim-satiri">
+                    <input type="text" id="kullanici-isim" placeholder="İsmini yaz..." oninput="isimDegisti()">
+                    <button id="isim-kaydet-btn" onclick="ismiKaydet()">Kaydet</button>
+                </div>
+                <span id="kayit-mesaji" class="kayit-mesaji"></span>
+            </div>
+
+            <!-- Profil Fotoğrafı Seçimi -->
+            <div class="avatar-bolumu">
+                <label>Profil Fotoğrafı</label>
+                <div class="avatar-secenekleri">
+                    <button type="button" id="avatar-kiz" class="avatar-secenek" onclick="avatarSec('kiz')">
+                        <svg class="avatar-svg" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50" fill="#fbcfe8"></circle>
+                            <path d="M26 44 C25 18, 75 18, 74 44 L78 74 C78 79, 68 82, 50 82 C32 82, 22 79, 22 74 Z" fill="#4a2c2a"></path>
+                            <path d="M23 96 C23 73, 35 67, 50 67 C65 67, 77 73, 77 96 Z" fill="#db2777"></path>
+                            <rect x="44" y="57" width="12" height="13" rx="4" fill="#ecc090"></rect>
+                            <circle cx="50" cy="43" r="19" fill="#fad2a7"></circle>
+                            <path d="M30 43 C29 22, 71 22, 70 43 C66 34, 58 30, 50 34 C42 30, 34 34, 30 43 Z" fill="#4a2c2a"></path>
+                            <circle cx="43" cy="45" r="2.6" fill="#2d1e1e"></circle>
+                            <circle cx="57" cy="45" r="2.6" fill="#2d1e1e"></circle>
+                            <circle cx="44" cy="44" r="0.9" fill="#ffffff"></circle>
+                            <circle cx="58" cy="44" r="0.9" fill="#ffffff"></circle>
+                            <circle cx="38" cy="50" r="3" fill="#f472b6" opacity="0.45"></circle>
+                            <circle cx="62" cy="50" r="3" fill="#f472b6" opacity="0.45"></circle>
+                            <path d="M44 52 Q50 57 56 52" fill="none" stroke="#8d5524" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                        <span>Kız</span>
+                    </button>
+
+                    <button type="button" id="avatar-erkek" class="avatar-secenek" onclick="avatarSec('erkek')">
+                        <svg class="avatar-svg" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50" fill="#bae6fd"></circle>
+                            <path d="M22 96 C22 72, 35 66, 50 66 C65 66, 78 72, 78 96 Z" fill="#2563eb"></path>
+                            <rect x="44" y="56" width="12" height="14" rx="4" fill="#ecc090"></rect>
+                            <path d="M42 66 Q50 74 58 66 Z" fill="#ecc090"></path>
+                            <circle cx="31" cy="44" r="4.5" fill="#ecc090"></circle>
+                            <circle cx="69" cy="44" r="4.5" fill="#ecc090"></circle>
+                            <circle cx="50" cy="43" r="19" fill="#fad2a7"></circle>
+                            <path d="M30 42 C29 22, 42 18, 52 19 C64 20, 72 27, 70 42 C67 35, 62 31, 56 32 C50 29, 43 30, 38 33 C34 35, 31 38, 30 42 Z" fill="#2c1d18"></path>
+                            <path d="M39 40 Q43 38 47 40" fill="none" stroke="#3b261d" stroke-width="1.6" stroke-linecap="round"></path>
+                            <path d="M53 40 Q57 38 61 40" fill="none" stroke="#3b261d" stroke-width="1.6" stroke-linecap="round"></path>
+                            <circle cx="43" cy="45" r="2.6" fill="#2d1e1e"></circle>
+                            <circle cx="57" cy="45" r="2.6" fill="#2d1e1e"></circle>
+                            <circle cx="44" cy="44" r="0.9" fill="#ffffff"></circle>
+                            <circle cx="58" cy="44" r="0.9" fill="#ffffff"></circle>
+                            <circle cx="38" cy="50" r="2.5" fill="#f497a9" opacity="0.35"></circle>
+                            <circle cx="62" cy="50" r="2.5" fill="#f497a9" opacity="0.35"></circle>
+                            <path d="M44 52 Q50 57 56 52" fill="none" stroke="#8d5524" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                        <span>Erkek</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Doğru / Yanlış Ortalama Tablosu -->
+            <table class="istatistik-tablosu">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Kimya</th>
+                        <th>Fizik</th>
+                        <th>Biyoloji</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Doğru</td>
+                        <td id="kimya-dogru">0</td>
+                        <td id="fizik-dogru">0</td>
+                        <td id="biyoloji-dogru">0</td>
+                    </tr>
+                    <tr>
+                        <td>Yanlış</td>
+                        <td id="kimya-yanlis">0</td>
+                        <td id="fizik-yanlis">0</td>
+                        <td id="biyoloji-yanlis">0</td>
+                    </tr>
+                    <tr class="ortalama-satiri">
+                        <td>Ortalama</td>
+                        <td id="kimya-ort">—</td>
+                        <td id="fizik-ort">—</td>
+                        <td id="biyoloji-ort">—</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <button class="geri-btn" onclick="anaSayfayaDon()">← Ana Sayfaya Dön</button>
+    </div>
+
+    <!-- 4. EKRAN: Kimya 1. Senaryo Konu Seçimi -->
+    <div id="kimya-ekrani" class="tam-ekran gizli">
+        <header class="ust-kisim">
+            <h1>🧪 Kimya Konuları</h1>
+            <p>1. Dönem 2. Ortak Yazılı Sınav – Senaryo 1</p>
+        </header>
+
+        <div class="konu-listesi">
+            <button type="button" class="konu-secenek" onclick="kimyaKonuAc('kim1114')">
+                <div class="konu-sol">
+                    <span class="konu-kod">KİM.11.1.4 • Enerji</span>
+                    <strong class="konu-baslik">Standart Oluşum Entalpisi</strong>
+                </div>
+                <span class="konu-soru">1 Soru</span>
+            </button>
+
+            <button type="button" class="konu-secenek" onclick="kimyaKonuAc('kim1116')">
+                <div class="konu-sol">
+                    <span class="konu-kod">KİM.11.1.6 • Kimyasal Tepkimelerde Hız</span>
+                    <strong class="konu-baslik">Tepkime Hızının Zamanla Değişimi</strong>
+                </div>
+                <span class="konu-soru">1 Soru</span>
+            </button>
+
+            <button type="button" class="konu-secenek" onclick="kimyaKonuAc('kim1117')">
+                <div class="konu-sol">
+                    <span class="konu-kod">KİM.11.1.7 • Kimyasal Tepkimelerde Hız</span>
+                    <strong class="konu-baslik">Tepkime Hızına Etki Eden Faktörler</strong>
+                </div>
+                <span class="konu-soru">2 Soru</span>
+            </button>
+
+            <button type="button" class="konu-secenek" onclick="kimyaKonuAc('kim1118')">
+                <div class="konu-sol">
+                    <span class="konu-kod">KİM.11.1.8 • Kimyasal Tepkimelerde Hız</span>
+                    <strong class="konu-baslik">Kimyasal Tepkimelerin Hız Denklemi</strong>
+                </div>
+                <span class="konu-soru">1 Soru</span>
+            </button>
+
+            <button type="button" class="konu-secenek" onclick="kimyaKonuAc('kim1121')">
+                <div class="konu-sol">
+                    <span class="konu-kod">KİM.11.2.1 • Denge</span>
+                    <strong class="konu-baslik">Tepkimelerin Tersinirliği</strong>
+                </div>
+                <span class="konu-soru">1 Soru</span>
+            </button>
+        </div>
+
+        <button class="geri-btn" onclick="anaSayfayaDon()">← Ana Sayfaya Dön</button>
+    </div>
+
+    <!-- 5. EKRAN: Seçilen Kimya Konusunun İçerik Sayfası -->
+    <div id="kimya-konu-ekrani" class="tam-ekran gizli">
+        <div class="konu-detay-kutusu">
+            <div class="konu-detay-ust">
+                <span id="kimya-konu-kod" class="konu-kod"></span>
+                <span id="kimya-konu-soru" class="konu-soru"></span>
+            </div>
+            <h2 id="kimya-konu-baslik"></h2>
+            <p id="kimya-konu-kazanim" class="konu-kazanim"></p>
+            <div id="kimya-konu-icerik" class="konu-detay-icerik"></div>
+        </div>
+
+        <button class="geri-btn" onclick="kimyaKonularinaDon()">← Kimya Konularına Dön</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
